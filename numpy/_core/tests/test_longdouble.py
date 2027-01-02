@@ -48,6 +48,13 @@ def test_str_roundtrip():
 
 
 @pytest.mark.skipif(string_to_longdouble_inaccurate, reason="Need strtold_l")
+def test_str_roundtrip_powers_of_two():
+    # The spacing of floats is smaller just below a power of two than above it
+    x = np.ldexp(np.longdouble(1), np.arange(-200, 200))
+    assert_equal(np.array([np.longdouble(str(v)) for v in x]), x)
+
+
+@pytest.mark.skipif(string_to_longdouble_inaccurate, reason="Need strtold_l")
 def test_str_roundtrip_bytes():
     o = 1 + LD_INFO.eps
     assert_equal(np.longdouble(str(o).encode("ascii")), o)

@@ -2755,12 +2755,12 @@ Dragon4_PrintFloat_IEEE_binary128(
          *   Adding 2^112 to the mantissa is the same as adding 2^48 to the hi
          *   64 bit part.
          */
+        hasUnequalMargins   = (floatExponent != 1) && (mantissa_hi == 0 &&
+                                                       mantissa_lo == 0);
         mantissa_hi         = (1ull << 48) | mantissa_hi;
         /* mantissa_lo is unchanged */
         exponent            = floatExponent - 16383 - 112;
         mantissaBit         = 112;
-        hasUnequalMargins   = (floatExponent != 1) && (mantissa_hi == 0 &&
-                                                       mantissa_lo == 0);
     }
     else {
         /*
